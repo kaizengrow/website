@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5VJT8SZ74K.co.kaizencode.kaizen"],
+        "components": [
+          { "/": "/add/*", "comment": "Friend invite links open Kaizen" },
+          { "/": "/add" }
+        ]
+      }
+    ]
+  }
+}
