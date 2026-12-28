@@ -39,14 +39,14 @@ body{font:400 16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI'
 <li>The Kaizen iPhone app has <b>no ads, no analytics and no tracking</b>.</li>
 <li>Friends is optional. If you sign in to it, your username, first name, friends, streak and daily counts go to our server. The names of your habits and your photos never do.</li>
 <li>We don’t sell or share your personal information, and we don’t use your content to train AI models.</li>
-<li>You can back up everything or erase everything in Settings, at any time.</li>
+<li>You can back up everything or erase everything in Settings.</li>
 </ul>
 
 <h2>1. What Kaizen stores on your iPhone</h2>
-<p>Kaizen saves what you put in it inside the app’s private storage on your iPhone: your first name, the areas you picked, habits and the days you did them, the time you won, to-dos, things you’re quitting and your daily answers for them, journal notes and answers, quote ratings, photos of your habits, an optional profile picture, your time range, your lock settings and your reminder times.</p>
+<p>Kaizen saves what you put in it inside the app’s private storage on your iPhone: your first name, the areas you picked, habits and the days you did them, the time you won, to-dos, things you’re quitting and your daily answers for them, journal notes and answers, quote ratings, photos of your habits, an optional profile picture, your time range, your lock settings and your reminder times. It also keeps a short technical log on your iPhone, 80 lines at most: when your apps locked and opened, and which general words Kaizen saw in your latest habit photos. We can’t see it, and Start over erases it.</p>
 <p>Some of this can be personal (for example something you’re quitting, or what you write in your journal). It is treated exactly like everything else: your words and photos stay on your iPhone and are never sent to us, so we never collect them. Friends only ever gets counts (see section 5).</p>
 <p><b>Widgets.</b> If you add a Kaizen widget, it shows some of this on your Home Screen or Lock Screen, such as habit names or to-dos. Anyone who can see your screen can read it, so pick the widgets you are comfortable with. Widgets read their copy on your iPhone and send nothing to us.</p>
-<p><b>Backups you make.</b> Settings → Back up puts your habits, to-dos, journal, streaks, quote notes, profile picture and habit photos in one file and asks you where to save it. We never receive it. The file is not locked with a password, so keep it somewhere only you can open. It leaves out your locked apps, saved time, settings lock and Friends sign-in.</p>
+<p><b>Backups you make.</b> Settings → Back up puts what you gave Kaizen in one file and asks you where to save it: your name, areas, habits, to-dos, journal, streaks, quote notes, things you’re quitting, time range, profile picture, and your habit photos with the words Kaizen learned from them. We never receive it. The file is not locked with a password, so keep it somewhere only you can open. It leaves out your locked apps, saved time, settings lock and Friends sign-in.</p>
 <p><b>Copies made for safety.</b> When you restore a backup, Kaizen keeps one copy of the data it replaced, without photos. If saved data can’t be read, Kaizen keeps that too, so it isn’t lost. Both stay on your iPhone, and Start over erases them.</p>
 <p><b>Apple’s backups.</b> If iCloud Backup or a computer backup is turned on for your iPhone, Apple includes the app’s storage in it, under your own Apple Account.</p>
 <p>Your data stays on your iPhone until you erase it in the app or delete the app. iOS protects it with your iPhone’s encryption.</p>
@@ -57,7 +57,7 @@ body{font:400 16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI'
 <li><b>What Kaizen gets.</b> Apple gives Kaizen a hidden code for each app or website you pick. The code lets iPhone lock it and draw its name and icon on your screen. The app can’t read the name, so neither can we. The screen shown over a locked app checks whether that app is Kaizen itself, and shows which habits you have left today or how much time you saved. Anyone who can see your screen can read that. iPhone doesn’t let it send anything out.</li>
 <li><b>What Kaizen doesn’t do.</b> It doesn’t read how long you use your apps, what you do in them, or what websites you visit.</li>
 <li><b>Where it stays.</b> Your choices are kept on your iPhone. They are never sent to us, never used for ads and never shared with anyone.</li>
-<li><b>Turning it off.</b> Settings → Turn off all locks unlocks everything. You can also take the permission away in iPhone Settings → Screen Time, or delete Kaizen.</li>
+<li><b>Turning it off.</b> Settings → Turn off all locks unlocks everything. You can also take the permission away in iPhone Settings → Screen Time, or delete Kaizen. In strict mode, turning locks off takes the wait you picked. While “Stop apps from being deleted” is on, iPhone won’t delete any app, Kaizen included, so turn that off first.</li>
 </ul>
 
 <h2 id="photos">3. Photos of your habits</h2>
@@ -71,7 +71,7 @@ body{font:400 16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI'
 </ul>
 
 <h2>4. Notifications</h2>
-<p>Your iPhone schedules the reminders for habits, to-dos, the timer and “Time’s up” by itself. Their text (for example a to-do’s name) is not sent to us. Friend requests are the only notifications that come from our server (see section 5).</p>
+<p>Your iPhone schedules the reminders for habits, to-dos, the timer and “Time’s up” by itself. Their text (for example a to-do’s name) is not sent to us. The only notifications that come from our server are about friend requests: when someone asks you, and when someone says yes to you (see section 5).</p>
 
 <h2 id="friends">5. Friends (optional)</h2>
 <p>Friends is the only part of the app that uses our server, and only if you sign in with Apple on the Friends tab. Everything else keeps working without it. This is what we store with our database provider, Supabase (see the <a href="subprocessors.html">Subprocessors</a> page):</p>
@@ -79,11 +79,11 @@ body{font:400 16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI'
 <li><b>Your sign-in.</b> Apple gives us a private identifier for your Apple Account. We don’t ask Apple for your email address. We may also keep a sign-in token from Apple, only to disconnect Kaizen from your Apple Account when you delete your Friends account. Each sign-in is kept with its time, your IP address and the kind of software that signed in, to keep accounts secure. That record goes away when you sign out with an internet connection or delete your account. Our database provider also keeps technical logs of requests for a short time.</li>
 <li><b>Your profile.</b> The username you pick, and as your display name, the first name you gave Kaizen (or the one Apple shares, if you allow it).</li>
 <li><b>Your friends.</b> Who you asked, who asked you, who you’re friends with, and anyone you blocked.</li>
-<li><b>Your daily counts.</b> While you’re signed in, Kaizen posts automatically once you finish your Focus Habit that day, or any habit on a day your Focus Habit rests. The post holds the date, how many habits and to-dos you finished out of how many, and your streak. It updates as the day goes on, it is removed if you undo that day’s habit, and our server deletes it after 30 days. Nothing about your quits is in it. <b>The names of your habits, to-dos and quits never leave your iPhone</b>, and neither do your journal, your photos or your screen time. To stop posting, sign out of Friends.</li>
+<li><b>Your daily counts.</b> While you’re signed in, Kaizen posts automatically once you finish your Focus Habit that day, or any habit on a day your Focus Habit rests. The post holds the date, how many habits and to-dos you finished out of how many, and your streak. It updates as the day goes on, it is removed if you undo that day’s habit, and our server deletes it after 30 days. Something you’re quitting counts as one of the habits in these numbers, but the post doesn’t say that it’s a quit or what it is. <b>The names of your habits, to-dos and quits are never sent to us</b>, and neither are your journal, your photos or your screen time. To stop posting, sign out of Friends.</li>
 <li><b>Cheers</b> you send and receive, and <b>reports</b> you send about other people.</li>
 <li><b>Searches.</b> We count how often you search for people in a day, so nobody can copy our list of names. We don’t keep what you searched for, and the count is deleted after a few days.</li>
 <li><b>Removals.</b> If we remove someone for breaking the rules, we keep their Apple identifier, their username and the reason, so they can’t come back.</li>
-<li><b>Notifications.</b> When you sign in, we store the push address Apple gives your iPhone, so we can tell you about friend requests. You see them only if you allow notifications. The address is removed when you sign out with an internet connection, when you delete your account, or when Kaizen hasn’t been opened for about six months. These notifications contain only usernames. For 30 days we keep a record of which ones were sent, so you don’t get the same one twice.</li>
+<li><b>Notifications.</b> When you sign in, we store the push address Apple gives your iPhone, so we can tell you when someone asks to be your friend or says yes. You see them only if you allow notifications. The address is removed when you sign out with an internet connection, when you delete your account, or when Kaizen hasn’t been opened for about six months. These notifications contain only usernames. For 30 days we keep a record of which ones were sent, so you don’t get the same one twice.</li>
 </ul>
 <p><b>Who sees it.</b> Only people you’re friends with can see your daily counts. Anyone signed in to Friends can find you by your username and see your display name. People you block can’t find you, see your counts or send you requests.</p>
 <p><b>Why.</b> We use this information only to run Friends: to show your counts to your friends, work out your group’s extra time, keep your friend list, deliver cheers, keep accounts secure, and review reports to keep Friends safe. Where the GDPR applies, we rely on our contract with you to provide Friends and on our legitimate interest in keeping it safe.</p>
@@ -118,7 +118,7 @@ body{font:400 16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI'
 <ul>
 <li><b>Back up</b>: Me → Settings → Back up saves your data in one file. You decide where it goes.</li>
 <li><b>Restore</b>: Me → Settings → Restore brings that file back.</li>
-<li><b>Erase</b>: Me → Settings → Start over erases everything Kaizen stored on your iPhone except your Friends sign-in. Deleting the app erases its data too, though iPhone may keep your Friends sign-in in its secure keychain, so you stay signed in if you come back. Neither one deletes a Friends account, so delete that from the Friends tab first, or email us and we will.</li>
+<li><b>Erase</b>: Me → Settings → Start over erases everything Kaizen stored on your iPhone except your Friends sign-in and the “under 13” answer (see section 12). In strict mode it takes the wait you picked. Deleting the app erases its data too, though iPhone may keep your Friends sign-in in its secure keychain, so you stay signed in if you come back. Neither one deletes a Friends account, so delete that from the Friends tab first, or email us and we will.</li>
 <li><b>Ask us</b>: email <a href="mailto:hello@kaizengrow.app">hello@kaizengrow.app</a> to access, correct, delete or get a copy of any personal information we hold about you, or to object to how we use it. We answer within 30 days (45 days where California law allows). We won’t treat you differently for using these rights.</li>
 </ul>
 <p>Depending on where you live (for example the EU, UK, California or another US state with a privacy law) you have these rights by law, and you can complain to your local data-protection authority. Where the GDPR applies, we rely on our contract with you to provide the features you use, on your consent for marketing email, and on our legitimate interest in answering messages and keeping Kaizen secure.</p>
@@ -132,7 +132,7 @@ body{font:400 16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI'
 <p>Because your Kaizen data stays on your iPhone, the most important protection is your iPhone’s passcode and encryption. For what we do hold, connections are encrypted, access is limited, and our database only lets each person reach what they are allowed to see. No system is perfectly secure, so we can’t promise that information will never be accessed without permission. If a breach affects your personal information, we will tell you as the law requires.</p>
 
 <h2>14. International users</h2>
-<p>Kaizen is run from the United States, and our server is there too. If you use Friends or contact us from another country, your information is handled in the United States. Where the law requires it, transfers are covered by safeguards such as the EU Standard Contractual Clauses.</p>
+<p>Kaizen is run from the United States, and our server is there too. If you use Friends or contact us from another country, your information is handled in the United States.</p>
 
 <h2>15. Changes</h2>
 <p>If we change this policy we will update the date above. Before a material change applies to you, we will tell you in the app and, where the law requires, ask for your agreement.</p>
